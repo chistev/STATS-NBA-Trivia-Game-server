@@ -22,7 +22,7 @@ class RegisterSerializer(serializers.ModelSerializer):
     
     class Meta:
         model = User
-        fields = ['username', 'email', 'password', 'password_confirm']
+        fields = ['username', 'password', 'password_confirm']
     
     def validate(self, data):
         if data['password'] != data['password_confirm']:
@@ -33,8 +33,8 @@ class RegisterSerializer(serializers.ModelSerializer):
         validated_data.pop('password_confirm')
         user = User.objects.create_user(
             username=validated_data['username'],
-            email=validated_data.get('email', ''),
             password=validated_data['password']
+            # Removed email field
         )
         return user
 

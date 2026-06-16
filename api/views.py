@@ -12,6 +12,7 @@ from .serializers import (
     LeaderboardEntrySerializer, GlobalStatsSerializer
 )
 from rest_framework_simplejwt.authentication import JWTAuthentication
+from rest_framework_simplejwt.tokens import RefreshToken
 import random
 from decimal import Decimal
 
